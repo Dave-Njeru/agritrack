@@ -17,8 +17,8 @@
           <p>Crop Progress &amp; Field Management</p>
         </div>
         <!-- Role Selection -->
-        <div>
-          <span>verified_user</span>
+        <div class="role-select">
+          <span class="material-symbols-outlined">verified_user</span>
           <p>
             Role is automatically derived from your verified account credentials
             (no manual role selector required).
@@ -101,7 +101,6 @@ main {
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
-  position: relative; /* check no this */
   overflow: hidden;
 
   @media (min-width: 768px) {
@@ -129,7 +128,7 @@ main {
 
     span {
       font-size: 1.75rem;
-      font-variation-settings: 'FILL' 1;
+      font-variation-settings: "FILL" 1;
     }
   }
 
@@ -153,6 +152,35 @@ main {
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
+  }
+
+  p:last-child {
+    font: var(--text-body-sm);
+    color: var(--color-secondary);
+  }
+}
+
+.role-select {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-container-low);
+  color: var(--color-on-surface);
+
+  span {
+    color: var(--color-primary);
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+    font-variation-settings: "FILL" 1;
+  }
+
+  p {
+    font: var(--text-body-sm);
+    color: var(--color-on-surface-variant);
+    line-height: 1.375;
   }
 }
 </style>
