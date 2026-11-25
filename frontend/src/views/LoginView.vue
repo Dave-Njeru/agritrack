@@ -27,13 +27,13 @@
         <!-- Login Form -->
         <form action="">
           <!-- Username -->
-          <div>
+          <div class="username">
             <label for="email">
               <span>Work Email</span>
               <span>Field or Admin ID</span>
             </label>
             <div>
-              <span>mail</span>
+              <span class="material-symbols-outlined">mail</span>
               <input
                 autocomplete="email"
                 type="email"
@@ -181,6 +181,72 @@ main {
     font: var(--text-body-sm);
     color: var(--color-on-surface-variant);
     line-height: 1.375;
+  }
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.username {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+
+  label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: var(--text-label-md);
+    color: var(--color-on-surface);
+
+    span {
+      &:last-child {
+        font: var(--text-label-sm);
+        font-weight: 400;
+        color: var(--color-secondary);
+      }
+    }
+  }
+
+  div {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    span {
+      position: absolute;
+      left: 0.75rem;
+      color: var(--color-secondary);
+      font-size: 1.25rem;
+      pointer-events: none;
+    }
+
+    input {
+      width: 100%;
+      height: 2.75rem;
+      padding: 0 0.75rem 0 2.5rem;
+      border: 0;
+      border-radius: var(--radius-lg);
+      background-color: var(--color-surface-container-lowest);
+      color: var(--color-on-surface);
+      font: var(--text-body-md);
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+      box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      transition: box-shadow 150ms ease-in-out;
+
+      &:focus {
+        box-shadow: 0 0 0 2px var(--color-primary);
+      }
+
+      &::placeholder {
+        color: var(--color-outline-variant);
+        opacity: 1;
+      }
+    }
   }
 }
 </style>
