@@ -1,3 +1,13 @@
+<script setup>
+import { ref } from "vue";
+
+const passwordVisible = ref(false);
+
+function togglePasswordVisibility() {
+  passwordVisible.value = !passwordVisible.value;
+}
+</script>
+
 <template>
   <!-- Body -->
   <main>
@@ -45,27 +55,32 @@
             </div>
           </div>
           <!-- Password -->
-          <div>
+          <div class="password">
             <div>
               <label for="password">Password</label>
               <a href="#">Forgot password?</a>
             </div>
             <div>
-              <span>lock</span>
+              <span class="material-symbols-outlined">lock</span>
               <input
                 autocomplete="current-password"
-                type="password"
+                :type="passwordVisible ? 'text' : 'password'"
                 placeholder="********"
                 name="password"
                 id="password"
                 required
               />
+              <button type="button" @click="togglePasswordVisibility">
+                <span class="material-symbols-outlined">
+                  {{ passwordVisible ? "visibility_off" : "visibility" }}
+                </span>
+              </button>
             </div>
           </div>
           <!-- Submit Button -->
           <button type="submit" id="submitBtn">
             <span>Sign In to AgriTrack</span>
-            <span>arrow_forward</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
           </button>
         </form>
       </div>
@@ -247,6 +262,121 @@ form {
         opacity: 1;
       }
     }
+  }
+}
+
+.password {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+
+  div:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    label {
+      font: var(--text-label-md);
+      color: var(--color-on-surface);
+    }
+
+    a {
+      font: var(--text-label-sm);
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: color 150ms ease-in-out;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  div:last-child {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    span {
+      position: absolute;
+      left: 0.75rem;
+      color: var(--color-secondary);
+      font-size: 1.25rem;
+      pointer-events: none;
+    }
+
+    input {
+      width: 100%;
+      height: 2.75rem;
+      padding: 0 2.5rem 0 2.5rem;
+      border: 0;
+      border-radius: var(--radius-lg);
+      background-color: var(--color-surface-container-lowest);
+      color: var(--color-on-surface);
+      font: var(--text-body-md);
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+      box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      transition: box-shadow 150ms ease-in-out;
+
+      &:focus {
+        box-shadow: 0 0 0 2px var(--color-primary);
+      }
+
+      &::placeholder {
+        color: var(--color-outline-variant);
+        opacity: 1;
+      }
+    }
+
+    button {
+      position: absolute;
+      right: 0.25rem;
+      height: 2.25rem;
+      width: 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-secondary);
+      border: 0;
+      background: transparent;
+      padding: 0;
+      border-radius: var(--radius-default);
+      cursor: pointer;
+      transition: color 150ms ease-in-out;
+
+      &:hover {
+        color: var(--color-on-surface);
+      }
+
+      span {
+        font-size: 1.25rem;
+      }
+    }
+  }
+}
+
+button {
+  width: 100%;
+  height: 2.75rem;
+  min-height: 2.75rem;
+  margin-top: var(--space-xs);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font: var(--text-label-lg);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 150ms ease-in-out;
+
+  &:hover {
+    background-color: var(--color-primary-container);
   }
 }
 </style>
