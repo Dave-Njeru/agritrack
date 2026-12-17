@@ -1,11 +1,25 @@
 <script setup>
-import { ref } from "vue";
+import { ref, computed } from "vue";
 
+// Handle password visibility toggle
 const passwordVisible = ref(false);
 
 function togglePasswordVisibility() {
   passwordVisible.value = !passwordVisible.value;
 }
+
+// Form data and validation
+const form = ref({
+  email: "",
+  password: "",
+});
+
+const isFormValid = computed(() => {
+  return form.value.email.trim() !== "" && form.value.password.trim() !== "";
+});
+
+// Loading state for form submission
+const loading = ref(false);
 </script>
 
 <template>
@@ -48,9 +62,12 @@ function togglePasswordVisibility() {
                 autocomplete="email"
                 type="email"
                 placeholder="test@example.com"
-                name="email"
                 id="email"
                 required
+                maxlength="254"
+                autocapitalize="none"
+                autocorrect="off"
+                v-model.trim="form.email"
               />
             </div>
           </div>
@@ -66,9 +83,12 @@ function togglePasswordVisibility() {
                 autocomplete="current-password"
                 :type="passwordVisible ? 'text' : 'password'"
                 placeholder="********"
-                name="password"
                 id="password"
                 required
+                maxlength="128"
+                autocapitalize="none"
+                autocorrect="off"
+                v-model.trim="form.password"
               />
               <button type="button" @click="togglePasswordVisibility">
                 <span class="material-symbols-outlined">
@@ -78,9 +98,16 @@ function togglePasswordVisibility() {
             </div>
           </div>
           <!-- Submit Button -->
-          <button type="submit" id="submitBtn">
-            <span>Sign In to AgriTrack</span>
-            <span class="material-symbols-outlined">arrow_forward</span>
+          <button type="submit" id="submitBtn" :disabled="!isFormValid">
+            <template v-if="loading">
+              <span class="material-symbols-outlined animate-spin">sync</span>
+              <span>Authenticating credentials...</span>
+            </template>
+
+            <template v-else>
+              <span>Sign In to AgriTrack</span>
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </template>
           </button>
         </form>
       </div>
@@ -377,6 +404,20 @@ button {
 
   &:hover {
     background-color: var(--color-primary-container);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  & .animate-spin {
+    animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(-360deg);
   }
 }
 </style>
